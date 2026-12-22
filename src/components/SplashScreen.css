@@ -1,0 +1,340 @@
+/* ============================================================================
+   THE FIRST BALL — CINEMATIC CRICKET STADIUM SPLASH SCREEN
+   ============================================================================ */
+
+.firstball-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  background: #020503;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--chalk-white);
+}
+
+.fb-stadium-backdrop {
+  position: absolute;
+  inset: -4%;
+  background: url('/images/stadium-hero.jpg') center 46% / cover no-repeat;
+  transition: opacity 1.4s ease, filter 1.4s ease, transform 4s ease-out;
+  will-change: opacity, filter, transform;
+}
+
+.fb-stadium-backdrop.dark {
+  opacity: 0.04;
+  filter: brightness(0.15) blur(4px);
+  transform: scale(1.06);
+}
+
+.fb-stadium-backdrop.warming {
+  opacity: 0.34;
+  filter: brightness(0.45) blur(1px);
+  transform: scale(1.03);
+}
+
+.fb-stadium-backdrop.lit {
+  opacity: 0.85;
+  filter: brightness(0.88) saturate(1.1);
+  transform: scale(1);
+}
+
+.fb-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, transparent 10%, rgba(2, 6, 4, 0.88) 85%),
+    linear-gradient(180deg, rgba(2, 6, 4, 0.72) 0%, transparent 45%, rgba(2, 6, 4, 0.94) 100%);
+  pointer-events: none;
+}
+
+/* Twin floodlight beams */
+.fb-light-cone {
+  position: absolute;
+  top: -12%;
+  width: 52vw;
+  height: 110vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.fb-light-cone.left {
+  left: -14%;
+  background: conic-gradient(from 132deg at 14% 0%, rgba(248, 224, 150, 0.42), transparent 28%);
+}
+
+.fb-light-cone.right {
+  right: -14%;
+  background: conic-gradient(from 200deg at 86% 0%, transparent 0%, rgba(248, 224, 150, 0.38) 16%, transparent 32%);
+}
+
+.fb-light-cone.on {
+  opacity: 0.7;
+}
+
+.fb-light-cone.surge {
+  opacity: 1;
+}
+
+/* Skip button */
+.fb-skip-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.75rem;
+  z-index: 20;
+  padding: 0.45rem 0.95rem;
+  border-radius: 4px;
+  background: rgba(5, 13, 8, 0.75);
+  border: 1px solid rgba(244, 241, 232, 0.25);
+  color: var(--chalk-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fb-skip-btn:hover {
+  border-color: var(--floodlight-gold);
+  color: var(--floodlight-bright);
+}
+
+/* Center Cricket Pitch Stage */
+.fb-stage {
+  position: relative;
+  z-index: 5;
+  width: min(760px, 94vw);
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+/* 3D Perspective Clay Cricket Pitch */
+.fb-pitch-plane {
+  position: absolute;
+  bottom: 12px;
+  width: min(460px, 84vw);
+  height: 220px;
+  transform: rotateX(62deg);
+  transform-origin: center bottom;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 6px,
+      transparent 6px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #6e5233 0%, #9b774b 55%, #b58d5d 100%);
+  border-left: 3px solid rgba(244, 241, 232, 0.75);
+  border-right: 3px solid rgba(244, 241, 232, 0.75);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 0 0 80px rgba(232, 185, 79, 0.12);
+  border-radius: 3px;
+}
+
+.fb-crease-far {
+  position: absolute;
+  top: 22px;
+  left: -18px;
+  right: -18px;
+  height: 3px;
+  background: rgba(244, 241, 232, 0.88);
+  box-shadow: 0 0 8px rgba(244, 241, 232, 0.4);
+}
+
+.fb-crease-near {
+  position: absolute;
+  bottom: 34px;
+  left: -22px;
+  right: -22px;
+  height: 4px;
+  background: rgba(244, 241, 232, 0.92);
+}
+
+/* Stumps Assembly */
+.fb-stumps-assembly {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 150px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 10px;
+}
+
+.fb-stump {
+  width: 14px;
+  height: 128px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #7f5327 0%, #d8a665 42%, #b58246 72%, #68411c 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  transform-origin: center bottom;
+}
+
+.fb-bail {
+  position: absolute;
+  top: 14px;
+  width: 34px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f3cb8a, #9e6e36);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+}
+
+.fb-bail.left { left: 10px; }
+.fb-bail.right { right: 10px; }
+
+/* Rolling Cricket Ball */
+.fb-ball-wrap {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.fb-ball {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #e45044 0%, #a5221c 48%, #4e0e0b 100%);
+  border: 1px solid rgba(255, 224, 180, 0.35);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.8),
+    0 0 28px rgba(212, 56, 48, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.fb-ball-seam {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px dashed rgba(244, 241, 232, 0.9);
+  transform: rotate(-28deg) scaleX(0.38);
+}
+
+/* Impact Shockwave & Flash */
+.fb-impact-ring {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--floodlight-bright);
+  box-shadow: 0 0 36px var(--floodlight-gold), inset 0 0 20px var(--floodlight-gold);
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+  z-index: 9;
+}
+
+.fb-impact-spark {
+  position: absolute;
+  bottom: 122px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--floodlight-bright);
+  box-shadow: 0 0 14px var(--floodlight-gold);
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* Reveal Typography */
+.fb-reveal-block {
+  position: relative;
+  z-index: 12;
+  text-align: center;
+  padding: 0 1.25rem;
+}
+
+.fb-initials-crest {
+  display: inline-grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(159, 35, 30, 0.92), rgba(78, 14, 11, 0.95));
+  border: 2px solid var(--floodlight-gold);
+  font-family: var(--font-display);
+  font-size: 2.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--chalk-white);
+  box-shadow: 0 0 42px rgba(232, 185, 79, 0.42), 0 18px 40px rgba(0, 0, 0, 0.7);
+}
+
+.fb-name-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chalk-white);
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+}
+
+.fb-tagline {
+  margin: 0.7rem 0 2rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.8vw, 1.08rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--floodlight-bright);
+  text-shadow: 0 0 20px rgba(232, 185, 79, 0.5);
+}
+
+.fb-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 2.2rem;
+  background: linear-gradient(135deg, var(--floodlight-gold), #c99228);
+  color: #07120b;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 42px rgba(232, 185, 79, 0.38), 0 14px 36px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fb-enter-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 56px rgba(232, 185, 79, 0.58), 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.fb-status-caption {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 232, 0.62);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}

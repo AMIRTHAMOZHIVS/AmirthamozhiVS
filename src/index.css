@@ -1,69 +1,100 @@
+/* ============================================================================
+   AMIRTHAMOZHI V S — INTERNATIONAL CRICKET STADIUM DESIGN SYSTEM
+   ============================================================================ */
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --bg-void: #050a07;
+  --bg-stadium: #08120c;
+  --bg-turf: #0c1f14;
+  --bg-turf-light: #122d1d;
+  --bg-panel: rgba(9, 22, 14, 0.84);
+  --bg-panel-solid: #0a1810;
+  --grass-mid: #1a5c35;
+  --grass-bright: #2ea45c;
+  --floodlight-gold: #e8b94f;
+  --floodlight-bright: #f7de96;
+  --floodlight-glow: rgba(232, 185, 79, 0.28);
+  --chalk-white: #f4f1e8;
+  --chalk-muted: #b9c5bc;
+  --chalk-dim: #7f9185;
+  --stump-wood: #c49257;
+  --stump-dark: #7a5229;
+  --leather-red: #9f231e;
+  --leather-bright: #d43830;
+  --border-turf: rgba(244, 241, 232, 0.12);
+  --border-gold: rgba(232, 185, 79, 0.34);
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-stadium: 0 28px 70px rgba(0, 0, 0, 0.58);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--chalk-white);
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--chalk-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+body.custom-cursor-active,
+body.custom-cursor-active a,
+body.custom-cursor-active button,
+body.custom-cursor-active [role="button"] {
+  cursor: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+::selection {
+  background: var(--floodlight-gold);
+  color: #07100a;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #234731;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--floodlight-gold);
 }
