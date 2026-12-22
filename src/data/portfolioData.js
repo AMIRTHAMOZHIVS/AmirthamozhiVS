@@ -120,7 +120,7 @@ export const PROJECTS = [
     format: "3-SERVICE SAAS • AI",
     title: "CodeSentinel AI",
     subtitle: "ML-Powered GitHub Pull Request Review Platform",
-    image: "/images/project-codesentinel.jpg",
+    image: "/images/project-codesentinelai.png",
     summary:
       "Automated pull-request analysis platform built as a 3-service SaaS architecture combining GitHub OAuth, webhook triggers, and a CodeBERT-inspired bug-risk analysis pipeline.",
     details: [
@@ -148,7 +148,7 @@ export const PROJECTS = [
     format: "FULL STACK • MYSQL",
     title: "CampusCare",
     subtitle: "Complaint Management System",
-    image: "/images/project-campuscare.jpg",
+    image: "/images/project-campuscare.png",
     summary:
       "Comprehensive campus grievance platform deploying synchronized student and administrator dashboards with end-to-end complaint lifecycle tracking.",
     details: [
@@ -162,32 +162,12 @@ export const PROJECTS = [
     highlightRole: "Full Stack Architecture",
   },
   {
-    id: "next-cart",
-    matchCode: "HIGHLIGHT 03",
-    format: "MERN • E-COMMERCE",
-    title: "Next Cart",
-    subtitle: "E-Commerce Architecture",
-    image: null,
-    visualType: "nextcart",
-    summary:
-      "Modern full-stack shopping ecosystem featuring secure session handling, custom login flows, dynamic catalog search, and optimized cart state management.",
-    details: [
-      "Built an e-commerce ecosystem integrating secure session registration modules and custom login pathways.",
-      "Engineered dynamic catalog product searches with responsive filtering and clean browsing flows.",
-      "Designed optimized cart layout state updates backed by Node.js, Express.js, and MongoDB.",
-    ],
-    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
-    github: "https://github.com/AMIRTHAMOZHIVS/Next_cart",
-    demo: null,
-    highlightRole: "MERN Application",
-  },
-  {
     id: "cpu-scheduler",
-    matchCode: "HIGHLIGHT 04",
+    matchCode: "HIGHLIGHT 03",
     format: "SYSTEMS • VISUALIZER",
     title: "CPU Scheduling Simulator",
     subtitle: "Operating Systems Timeline Explorer",
-    image: null,
+    image: "/images/project-cpuscheduling.png",
     visualType: "cpu",
     summary:
       "Interactive OS scheduling workbench that transforms textbook process scheduling policies into clear, visual execution timelines and step-by-step turnaround comparisons.",
@@ -197,29 +177,9 @@ export const PROJECTS = [
       "Focuses on clean usability and direct comparison of waiting and turnaround behavior across workloads.",
     ],
     stack: ["React.js", "JavaScript", "HTML", "CSS", "OS Concepts"],
-    github: null,
-    demo: null,
+    github: "https://github.com/AMIRTHAMOZHIVS/cpu-scheduling",
+    demo: "https://cpu-scheduling-murex-two.vercel.app/",
     highlightRole: "Core CS Engineering",
-  },
-  {
-    id: "ecg-arrhythmia",
-    matchCode: "HIGHLIGHT 05",
-    format: "DEEP LEARNING • BIOMED",
-    title: "ECG Arrhythmia Classification",
-    subtitle: "Cardiac Signal Analysis Pipeline",
-    image: null,
-    visualType: "ecg",
-    summary:
-      "Applied machine learning project exploring automated classification of cardiac ECG arrhythmia patterns from physiological waveform signals.",
-    details: [
-      "Processes multi-class heartbeat waveform data with structured preprocessing and feature preparation workflows.",
-      "Applies Python deep learning and evaluation tooling to distinguish abnormal rhythm signatures.",
-      "Explores how intelligent signal analysis can support timely biomedical pattern recognition.",
-    ],
-    stack: ["Python", "PyTorch", "scikit-learn", "NumPy", "Pandas"],
-    github: null,
-    demo: null,
-    highlightRole: "AI / ML Exploration",
   },
 ];
 
@@ -411,7 +371,7 @@ export const LEADERSHIP_ROLES = [
   { role: "Executive Member", org: "Photography and Design Club", period: "2026–2027" },
   { role: "Executive Member", org: "Rotaract Club of KEC", period: "2026–2027" },
   { role: "Executive Member", org: "CSE Association", period: "2025–2026" },
-  { role: "Team Lead", org: "Miniproject", period: "2025–2026" },
+  { role: "Team Lead", org: "Miniproject", period: "2025–2026//2026-2027" },
 ];
 
 export const CERTIFICATIONS = [
